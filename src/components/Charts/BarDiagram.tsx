@@ -7,33 +7,28 @@ import {
   Tooltip,
   ResponsiveContainer,
   Cell,
+  LabelList, // ✅ 1. Imported LabelList
 } from "recharts";
 
-// Generic, reusable data type
+// ... (interfaces and CustomTooltip component remain the same)
 export interface ChartDataItem {
-  name: string;  // e.g., "Jan", "Week 1", "Staff A"
-  value: number; // The score or count
+  name: string;
+  value: number;
 }
-
-// Props interface for a dynamic chart
 interface DynamicBarChartProps {
   data: ChartDataItem[];
   title?: string;
-  summaryValue?: string; // e.g., "YTD - 8.50"
-  timeLabel?: string;    // e.g., "2023"
-  barColor?: string;     // Optional color for the bars
+  summaryValue?: string;
+  timeLabel?: string;
+  barColor?: string;
 }
-
-// Tooltip props type
 type TooltipProps = {
   active?: boolean;
   payload?: { value: number }[];
   label?: string;
 };
-
-// Robust custom tooltip
 const CustomTooltip: React.FC<TooltipProps> = ({ active, payload, label }) => {
-  if (active && payload && payload.length) {
+    if (active && payload && payload.length) {
     return (
       <div className="bg-white shadow-lg rounded-lg px-3 py-2 border border-pink-200">
         <div className="text-xs text-gray-500">{label}</div>
@@ -44,16 +39,17 @@ const CustomTooltip: React.FC<TooltipProps> = ({ active, payload, label }) => {
   return null;
 };
 
-// Main dynamic chart component with the UI from BarDiagram
+
 export const BarDiagram: React.FC<DynamicBarChartProps> = ({
   data,
   title = "GUEST LOYALTY COMPOSITE",
   summaryValue,
   timeLabel,
-  barColor = "#650933", // Default bar color
+  barColor = "#650933",
 }) => (
-  <div className="bg-white rounded-lg shadow px-2 py-3 xs:px-4 xs:py-4 sm:px-6 sm:py-4 mx-4">
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2 gap-2">
+  <div className="bg-white rounded-lg shadow px-2 py-3 xs:px-4 xs:py-4 sm:px-6 mx-4">
+    {/* ... (header section remains the same) ... */}
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between  gap-2">
       <div>
         <h2 className="text-base xs:text-lg md:text-xl font-semibold text-[#5D1130] leading-tight">
           {title}
@@ -77,34 +73,35 @@ export const BarDiagram: React.FC<DynamicBarChartProps> = ({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
-          barCategoryGap="50%"
-          margin={{ top: 16, right: 10, left: 0, bottom: 0 }}
+          barCategoryGap="10%"
+          margin={{ top: 30, right: 10, left: 0, bottom: 0 }} // Increased top margin for labels
         >
-          <XAxis
-            dataKey="name"
-            axisLine={false}
-            tickLine={false}
-            stroke="#bdbdbd"
-            fontSize={10}
-          />
+          <XAxis dataKey="name" axisLine={false} tickLine={false} stroke="#bdbdbd" fontSize={10} />
           <YAxis
             domain={[0, 10]}
-            ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
-            axisLine={false}
+            ticks={[0,1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+            axisLine={true}
             tickLine={false}
             stroke="#bdbdbd"
             fontSize={10}
+            // gap between ticks
+            tick={{ dy: 4 }}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: "#00000000" }} />
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: "transparent" }} />
           <Bar dataKey="value" radius={[6, 6, 3, 3]} barSize={50}>
             {data.map((_, idx) => (
-              <Cell
-                key={`cell-${idx}`}
-                fill={barColor}
-                stroke="#e5e7eb"
-                strokeWidth={1}
-              />
+              <Cell key={`cell-${idx}`} fill={barColor} stroke="#e5e7eb" strokeWidth={1} />
             ))}
+            
+            {/* ✅ 2. Added the LabelList to render values by default */}
+            <LabelList
+              dataKey="value"
+              position="top"
+              fontSize={12}
+              fontWeight="bold"
+              fill="#5D1130"
+              formatter={(value: number) => value.toFixed(2)}
+            />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

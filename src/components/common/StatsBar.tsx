@@ -17,8 +17,8 @@ const StatsBar = () => (
         )}
       </div>
       {/* Button - always at end of row on desktop/tablet, below stats on mobile */}
-      <div className="mt-2 lg:mt-0 flex lg:justify-end">
-        <button className=" bg-[#5D1130] hover:bg-[#751b40] text-white font-semibold px-6 py-2 rounded-lg shadow transition-all w-full lg:w-auto">
+      <div className=" lg:mt-0 flex lg:justify-end">
+        <button className=" bg-[#5D1130] hover:bg-[#751b40] text-white font-semibold px-6 py-6 rounded-[20px] shadow transition-all w-full lg:w-auto">
           Add Ques & Composite
         </button>
       </div>

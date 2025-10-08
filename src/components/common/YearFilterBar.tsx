@@ -1,4 +1,4 @@
-import { CircleChevronLeft, CircleChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CircleChevronLeft, CircleChevronRight } from 'lucide-react';
 import React from 'react';
 import { useFilters } from '../../context/FilterContext';
 
@@ -18,16 +18,16 @@ export const YearFilterBar: React.FC = () => {
   };
 
   return (
-    <div className='bg-primary/10 mx-4 py-2 rounded-md'>
+    <div className='bg-secondary/30 mx-4 py-1 rounded-[20px] min-w-[400px]'> 
       <div className='flex items-center justify-between px-4'>
         <button onClick={handlePrevious} disabled={!canGoBack}>
-          <CircleChevronLeft 
+          <ChevronLeft 
             className={`w-8 h-8 ${canGoBack ? 'text-primary hover:bg-primary hover:text-white rounded-full cursor-pointer' : 'text-gray-400'}`} 
           />
         </button>
         <span className='text-lg font-semibold text-primary'>{selectedYear}</span>
         <button onClick={handleNext} disabled={!canGoForward}>
-          <CircleChevronRight
+          <ChevronRight
             className={`w-8 h-8 ${canGoForward ? 'text-primary hover:bg-primary hover:text-white rounded-full cursor-pointer' : 'text-gray-400'}`}
           />
         </button>

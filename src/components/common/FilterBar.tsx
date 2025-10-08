@@ -126,7 +126,6 @@ export const FilterBar: React.FC = () => {
 
   return (
     <>
-      <YearFilterBar />
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-2">
         {/* --- Left: Period and Month Filters --- */}
         <div className="flex items-center gap-2">
@@ -154,12 +153,12 @@ export const FilterBar: React.FC = () => {
             </select>
           )}
         </div>
-
+<div className='min-w-[150px] pr-72'>
+  <YearFilterBar />
+</div>
         {/* --- Right: View + Chart Type Icons --- */}
         <div className="flex items-center gap-3 lg:gap-6 rounded-full bg-[#650933] px-6 py-2">
-          <span className="text-white pr-5 font-semibold text-sm">
-            View
-          </span>
+        
           {rightIcons.map((item, idx) => {
             const IconComponent = item.icon;
             const isActive = item.type === activeChart;

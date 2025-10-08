@@ -69,7 +69,7 @@ const Dashboard: React.FC = () => {
       <StatsBar />
       {/* FilterBar now controls the state via context */}
       <FilterBar /> 
-      <div className="mt-4">
+      <div >
         {renderActiveChart()}
       </div>
     </div>

@@ -10,7 +10,7 @@ export const Header = ({ toggleSidebar }: HeaderProps) => {
   return (
      <header className="bg-background flex flex-col">
     {/* Nav Bar */}
-    <div className="flex items-center justify-between px-4 md:px-8 py-4">
+    <div className="flex items-center justify-between px-4 md:px-8 py-1">
       <div className="flex items-center gap-4">
         {/* Menu Icon */}
           <button
